@@ -11,6 +11,9 @@ Rectangle {
     Layout.fillWidth: true
     implicitHeight: 240
 
+    required property var list
+    required property Component delegate
+
     color: "transparent"
     radius: Constant.roundingMedium
 
@@ -43,9 +46,9 @@ Rectangle {
             anchors.fill: parent
             clip: true
             spacing: Constant.spacingMedium
-            model: Object.values(NetworkService.availableNetworks)
+            model: root.list
 
-            delegate: DropdownNetworkItem { }
+            delegate: root.delegate
         }
     }
 

@@ -3,6 +3,7 @@ import qs.config.style
 import qs.components
 import qs.components.visuals
 import qs.modules.controlsmenu.widgets
+import qs.modules.controlsmenu.components.dropdown
 
 
 import QtQuick
@@ -109,6 +110,8 @@ PanelWindow {
 
                 ConnectivityWidget {}
                 DropdownWidget {
+                    list: Object.values(NetworkService.availableNetworks)
+                    delegate: DropdownNetworkItem {}
                     opacity: (StateService.showInternetMenu | StateService.showBluetoothMenu) ? 1 : 0
                     visible: opacity > 0
                     Behavior on opacity { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }

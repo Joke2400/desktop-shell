@@ -40,7 +40,7 @@ ButtonBase {
        anchors.fill: parent
        radius: root.buttonRounding
        color: root.toggled
-               ? Qt.hsla(Color.surfaceNormal.hslHue, Color.surfaceNormal.hslSaturation, Color.surfaceNormal.hslLightness, 0.5)
+               ? Qt.hsla(Color.surfaceLight.hslHue, Color.surfaceLight.hslSaturation, Color.surfaceLight.hslLightness, 0.5)
                : Qt.hsla(Color.surfaceDark.hslHue, Color.surfaceDark.hslSaturation, Color.surfaceDark.hslLightness, 0.5)
        z: -2
    }
@@ -48,7 +48,7 @@ ButtonBase {
    GlassSurface {
        anchors.fill: parent
        radius: root.buttonRounding
-       tint: root.hovered ? Color.tintLight : Color.tintNormal
+       tint: root.hovered ? Color.tintNormal : Color.tintDark
        z: -1
        edgeLight: 0
    }
