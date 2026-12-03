@@ -23,7 +23,9 @@ Singleton {
     readonly property var wiredDevices: {Networking.devices.values.filter( device => DeviceType.toString(device.type) === "Wired" && device.hasLink)}
     readonly property var connectedDevices: Networking.devices.values.filter( device => device.connected)
 
-    readonly property var availableNetworks: availableWiredNetworks.concat(availableWifiNetworks)
+    readonly property var availableNetworks: availableWiredNetworks
+        .concat(availableWifiNetworks)
+        .sort((a, b) => networkRank(a) - networkRank(b))
     readonly property var availableWifiNetworks: scanAvailableWifiNetworks(wifiDevices)
     readonly property var availableWiredNetworks: scanAvailableWiredNetworks(wiredDevices)
     readonly property var connectedNetworks: mapConnectedNetworks(networkDevices)
@@ -42,6 +44,10 @@ Singleton {
             //    console.log(JSON.stringify(root.getNetworkDetails(net)))
             //}
         }
+    }
+
+    function networkRank(n) {
+        return n.connected ? 0 : n.known ? 1 : 2
     }
 
     function checkNetworkConnectivity() {
@@ -88,17 +94,5 @@ Singleton {
             }
         }
         return networks;
-    }
-
-    function getNetworkDetails(network) {
-        return {
-            "networkName": network.name,
-            "deviceName" : network.device.name,
-            "deviceType" : DeviceType.toString(network.device.type),
-            "connectionName" : network.nmSettings.length > 0 ? network.nmSettings[0].id : "",
-            "state" : ConnectionState.toString(network.state),
-            "connected": network.connected,
-            "known" : network.known
-        }
     }
 }

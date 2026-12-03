@@ -11,10 +11,8 @@ Button {
 
     bgCol: "transparent"
     bgColHover: "transparent"
-
     textSize: Constant.textSizeMedium * 1.5
     minBtnSize: Constant.textSizeMedium * 1.5
-
     padding: Constant.paddingSmall
 
     signal menuOpened

@@ -1,40 +1,35 @@
 import qs.services
 
+import Quickshell.Networking
+
 ControlButtonWide {
     id: root
 
-    readonly property var network: NetworkService.primaryNetwork
-    readonly property var netDetails: NetworkService.getNetworkDetails(network)
+    required property var network
 
-    icon: network ? getNetworkIcon(netDetails.state, netDetails.deviceType) : "󱚵"
-    text: network ? (netDetails.deviceType === "Wired" ? "Wired LAN" : netDetails.networkName) : "No connection"
-    subText: network ? netDetails.connectionName : "-"
-    tooltip: network ? `${netDetails.connectionName}: ${netDetails.state}` : "No connection"
-    leftAction: () => {
-        if (!StateService.showInternetMenu) {
-            StateService.showInternetMenu = true
-            StateService.showBluetoothMenu = false
-            root.toggled = true
-        } else {
-            StateService.showInternetMenu = false
-            StateService.showBluetoothMenu = false
-            root.toggled = false
-        }
-    }
+    readonly property string networkName: network?.name ?? "Unknown"
+    readonly property string deviceType: network ? DeviceType.toString(network.device.type) : ""
+    readonly property string connectionName: network?.nmSettings?.[0]?.id ?? ""
+    readonly property string connectionState: network ? ConnectionState.toString(network.state) : ""
 
-    function getNetworkIcon(networkState, deviceType) {
-        if (networkState === "Disconnected") {
+    icon: network ? getNetworkIcon(root.connectionState, root.deviceType) : "󱚵"
+    text: network ? (root.deviceType === "Wired" ? "Wired LAN" : root.networkName) : "Not connected"
+    subText: network ? root.connectionName : "-"
+    tooltip: network ? `${root.connectionName}: ${root.connectionState}` : "No connection"
+    leftAction: () => { StateService.toggleDropdownMenu(StateService.Menu.Internet) }
+    toggled: StateService.activeDropdownMenu === StateService.Menu.Internet
+
+    function getNetworkIcon(state, type) {
+        if (state === "Disconnected") {
             return "󱚼";
-        } else if (networkState === "Connecting") {
+        } else if (state === "Connecting" || state === "Disconnecting") {
             return "󱛇";
-        } else if (networkState === "Connected") {
-            if (deviceType === "Wired") {
+        } else if (state === "Connected") {
+            if (type === "Wired") {
                 return "󰈀"
             } else return "󰖩"
-        } else if (networkState === "Disconnecting") {
-            return "󱛇";
         } else {
-            console.warn("Could not determine icon for network state:", networkState, "- using fallback");
+            console.warn("Could not determine icon for network state:", state, "- using fallback");
             return "󱚵"
         }
     }

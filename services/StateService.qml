@@ -4,6 +4,8 @@ import Quickshell
 
 Singleton {
     id: root
+    enum Menu { None, Internet, Bluetooth }
+
     // Panels
     property bool showPowerMenu: false
     property bool showControlsMenu: false
@@ -12,12 +14,16 @@ Singleton {
     property bool showNotificationsMenu: false
     property bool showWallpaperSwitcherMenu: false
 
-    property bool systemTrayContextMenuOpen: false
+    property bool showSystemTrayContextMenu: false
 
-    // Functionality not yet planned/unsure if will be needed
-    property bool showInternetMenu: false
-    property bool showBluetoothMenu: false
+    property int activeDropdownMenu: StateService.Menu.None
+
+    // not yet planned
     property bool showBatteryMenu: false
+
+    // Tooltip positioning
+    property var tooltipX: 0
+    property var tooltipY: 0
 
     // Mutually exclusive properties
     readonly property var menus: [
@@ -37,7 +43,8 @@ Singleton {
             root[m] = (m === name);
     }
 
-    // Tooltip positioning
-    property var tooltipX: 0
-    property var tooltipY: 0
+
+    function toggleDropdownMenu(menu) {
+        activeDropdownMenu = (activeDropdownMenu === menu) ? StateService.Menu.None : menu
+    }
 }

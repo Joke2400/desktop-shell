@@ -1,3 +1,4 @@
+import qs.services
 import qs.config.style
 import qs.modules.controlsmenu.components.buttons
 
@@ -20,11 +21,14 @@ Rectangle {
             id: networkButton
             Layout.fillWidth: true
             Layout.preferredWidth: 1
+            network: NetworkService.primaryNetwork
         }
         BluetoothControlButton {
             id: bluetoothButton
             Layout.fillWidth: true
             Layout.preferredWidth: 1
+            adapter: BluetoothService.adapter
+            device: BluetoothService.connectedDevices[0]
         }
     }
 }

@@ -3,8 +3,6 @@ import qs.config.style
 import qs.components
 import qs.components.visuals
 import qs.modules.controlsmenu.widgets
-import qs.modules.controlsmenu.components.dropdown
-
 
 import QtQuick
 import QtQuick.Layouts
@@ -12,10 +10,12 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
 
+
 PanelWindow {
     id: root
 
     readonly property int maxContentWidth: trayButton.implicitWidth + systemTray.implicitWidth + Constant.controlsMenuWidth + Constant.spacingLarge * 2
+
     screen: MonitorService.selectedMonitor
     visible: StateService.showControlsMenu
     anchors {
@@ -38,8 +38,9 @@ PanelWindow {
     HyprlandFocusGrab {
         id: focusGrab
         windows: [root]
-        active: root.visible && !StateService.systemTrayContextMenuOpen
+        active: root.visible && !StateService.showSystemTrayContextMenu
         onCleared: {
+            StateService.toggleDropdownMenu(StateService.Menu.None)
             StateService.showControlsMenu = false
             StateService.showSystemTrayMenu = false
             StateService.showInternetMenu = false
@@ -96,12 +97,14 @@ PanelWindow {
                 color: "transparent"
                 padding: 0
             }
+
             SystemTrayWidget {
                 id: systemTray
                 opacity: StateService.showSystemTrayMenu ? 1 : 0
                 visible: opacity > 0
                 Behavior on opacity { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
             }
+
             ColumnLayout {
                 id: column
                 spacing: Constant.spacingLarge * 2
@@ -109,13 +112,7 @@ PanelWindow {
                 Layout.alignment: Qt.AlignLeft | Qt.AlignTop
 
                 ConnectivityWidget {}
-                DropdownWidget {
-                    list: Object.values(NetworkService.availableNetworks)
-                    delegate: DropdownNetworkItem {}
-                    opacity: (StateService.showInternetMenu | StateService.showBluetoothMenu) ? 1 : 0
-                    visible: opacity > 0
-                    Behavior on opacity { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
-                }
+                DropdownWidget {}
                 SlidersWidget {}
                 ControlButtonsWidget {}
             }

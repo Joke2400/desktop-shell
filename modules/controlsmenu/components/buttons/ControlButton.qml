@@ -29,7 +29,7 @@ Button {
         visible: root.displayBgGlass
         anchors.fill: parent
         radius: Constant.roundingLarge * 2
-        color: Qt.hsla(Color.surfaceDark.hslHue, Color.surfaceDark.hslSaturation, Color.surfaceDark.hslLightness, 0.5)
+        color: Qt.alpha(Color.surfaceDark, 0.5)
         z: -2
     }
 

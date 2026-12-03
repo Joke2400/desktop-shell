@@ -1,55 +1,34 @@
 import qs.services
-import qs.config.style
-import qs.components.visuals
 import qs.modules.controlsmenu.components.dropdown
 
 import QtQuick
-import QtQuick.Layouts
 
-Rectangle {
+DropdownMenu {
     id: root
-    Layout.fillWidth: true
-    implicitHeight: 240
 
-    required property var list
-    required property Component delegate
+    property int displayedMenu: StateService.Menu.Internet
+    readonly property bool showingBluetoothMenu: root.displayedMenu === StateService.Menu.Bluetooth
 
-    color: "transparent"
-    radius: Constant.roundingMedium
+    Component { id: networkDelegate; NetworkDropdownItem {} }
+    Component { id: bluetoothDelegate; BluetoothDropdownItem {} }
+    Component { id: networkTray; NetworkButtonTray {} }
+    Component { id: bluetoothTray; BluetoothButtonTray {} }
 
-    Rectangle {
-        anchors.fill: parent
-        radius: Constant.roundingLarge
-        color: Qt.hsla(Color.baseLight.hslHue, Color.baseLight.hslSaturation, Color.baseLight.hslLightness, 0.5)
-        z: -2
-    }
+    Connections {
+        target: StateService
 
-    GlassSurface {
-        anchors.fill: parent
-        radius: Constant.roundingLarge
-        tint: Color.tintNormal
-        z: -1
-    }
-
-    Rectangle {
-        anchors {
-            top: parent.top
-            bottom: parent.bottom
-            left: parent.left
-            right: parent.right
-            margins: Constant.marginMedium
-        }
-
-        color: "transparent"
-
-        ListView {
-            anchors.fill: parent
-            clip: true
-            spacing: Constant.spacingMedium
-            model: root.list
-
-            delegate: root.delegate
+        function onActiveDropdownMenuChanged() {
+            if (StateService.activeDropdownMenu !== StateService.Menu.None) {
+                root.displayedMenu = StateService.activeDropdownMenu
+            }
         }
     }
 
+    list: root.showingBluetoothMenu ? BluetoothService.namedDevices : Object.values(NetworkService.availableNetworks)
+    delegate: root.showingBluetoothMenu ? bluetoothDelegate : networkDelegate
+    buttonTray: root.showingBluetoothMenu ? bluetoothTray : networkTray
+
+    opacity: StateService.activeDropdownMenu !== StateService.Menu.None ? 1 : 0
+    visible: opacity > 0
+    Behavior on opacity { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 }

@@ -12,10 +12,12 @@ ButtonBase {
    required property var leftAction
    property var middleAction
    property var rightAction
+   property alias trailing: row.data
 
    required property string icon
    required property string subText
    property bool toggled: false
+   property bool highlighted: false
 
    property int iconSize: Constant.textSizeLarge
    property int subTextSize: Constant.textSizeTiny
@@ -39,16 +41,22 @@ ButtonBase {
    Rectangle {
        anchors.fill: parent
        radius: root.buttonRounding
-       color: root.toggled
-               ? Qt.hsla(Color.surfaceLight.hslHue, Color.surfaceLight.hslSaturation, Color.surfaceLight.hslLightness, 0.5)
-               : Qt.hsla(Color.surfaceDark.hslHue, Color.surfaceDark.hslSaturation, Color.surfaceDark.hslLightness, 0.5)
+       color: {
+           if (root.toggled) {
+               return Qt.alpha(Color.accentDark, 0.5)
+           }
+           if (root.highlighted) {
+               return Qt.alpha(Color.surfaceNormal, 0.5)
+           }
+           return Qt.alpha(Color.surfaceDark, 0.5)
+       }
        z: -2
    }
 
    GlassSurface {
        anchors.fill: parent
        radius: root.buttonRounding
-       tint: root.hovered ? Color.tintNormal : Color.tintDark
+       tint: root.hovered ? Color.tintLight : Color.tintDark
        z: -1
        edgeLight: 0
    }
@@ -61,9 +69,6 @@ ButtonBase {
            rightMargin: Constant.marginMedium
        }
        spacing: Constant.spacingSmall
-
-       implicitWidth: iconContainer.implicitWidth + row.spacing + textColumn.implicitWidth
-       implicitHeight: Math.max(iconContainer.implicitHeight, textColumn.implicitHeight)
 
        Rectangle {
            id: iconContainer
