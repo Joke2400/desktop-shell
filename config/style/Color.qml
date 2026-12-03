@@ -10,7 +10,7 @@ Singleton {
 
     // surface = greys/darker greys
     property color surfaceDark: Qt.hsla(226 / 360, 0.22, 0.30, 1.0)
-    property color surfaceNormal: Qt.hsla(226 / 360, 0.22, 0.40, 1.0)
+    property color surfaceNormal: Qt.hsla(226 / 360, 0.22, 0.45, 1.0)
     property color surfaceLight: Qt.hsla(226 / 360, 0.24, 0.50, 1.0)
 
     // overlay = lighter grays/whites

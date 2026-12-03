@@ -22,8 +22,8 @@ Singleton {
     readonly property int powerButtonSize: scale(64)
 
     readonly property int controlSliderSize: scale(36)
-    readonly property int controlSliderHandleSize: scale(20)
-    readonly property int controlSliderTrackSize: scale(10)
+    readonly property int controlSliderHandleSize: scale(24)
+    readonly property int controlSliderTrackSize: scale(12)
 
     // this needs to be improved/relocated
     readonly property int carouselPanelHeight: MonitorService.selectedMonitor.height * 0.5

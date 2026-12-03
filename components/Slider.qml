@@ -1,4 +1,5 @@
 import qs.config.style
+import qs.components.visuals
 
 import QtQuick
 import QtQuick.Layouts
@@ -15,9 +16,16 @@ Rectangle {
     property real ratioMin: 0
     property real ratioMax: 1
 
-    property color trackCol: Qt.hsla(Color.surfaceNormal.hslHue, Color.surfaceNormal.hslSaturation, Color.surfaceNormal.hslLightness, 0.9)
-    property color handleCol: dragHandler.active ? Color.colOrange : (hoverHandler.hovered ? Color.accentLight : Color.accentNormal)
-    property color fillCol: Qt.hsla(Color.overlayDark.hslHue, Color.overlayDark.hslSaturation, Color.overlayDark.hslLightness, 0.9)
+    property color trackCol: Color.surfaceDark
+    property color handleCol: {
+        if (dragHandler.active) return Color.colOrange
+        if (hoverHandler.hovered) {
+            return Color.accentLight
+        } else {
+            return Color.accentNormal
+        }
+    }
+    property color fillCol: Color.surfaceLight
     property color textCol: Color.textNormal
 
     property real liveRatio: ratio
@@ -114,25 +122,56 @@ Rectangle {
 
             Rectangle { // track
                 id: track
-                color: root.trackCol
+                color: "transparent"
 
                 anchors.centerIn: parent
                 width: parent.width
                 height: root.trackSize
                 radius: Constant.roundingSmall
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: track.radius
+                    color: Qt.alpha(root.trackCol, 0.5)
+                    z: -2
+                }
+
+                GlassSurface {
+                    anchors.fill: parent
+                    radius: track.radius
+                    tint: Color.tintDark
+                    z: -1
+                    edgeLight: 0
+                }
             }
             Rectangle { // fill
-                color: root.fillCol
+                id: fill
+                color: "transparent"
 
                 anchors.left: track.left
                 anchors.verticalCenter: parent.verticalCenter
-                width: track.width * root.ratioVisual
+                width: handle.x + handle.width / 2 - track.x
                 height: root.trackSize
                 radius: Constant.roundingSmall
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: fill.radius
+                    color: Qt.alpha(root.fillCol, 0.8)
+                    z: -2
+                }
+
+                GlassSurface {
+                    anchors.fill: parent
+                    radius: fill.radius
+                    tint: Color.tintLight
+                    z: -1
+                    edgeLight: 0
+                }
             }
             Rectangle { // handle
                 id: handle
-                color: root.handleCol
+                color: "transparent"
                 anchors.verticalCenter: parent.verticalCenter
                 x: track.x + root.ratioVisual * (track.width - width)
                 width: root.handleSize
@@ -141,6 +180,21 @@ Rectangle {
 
                 HoverHandler {
                     id: hoverHandler
+                }
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: handle.radius
+                    color: Qt.alpha(root.handleCol, 0.85)
+                    z: -2
+                }
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: handle.radius
+                    color: "transparent"
+                    border.width: 1
+                    border.color: Qt.rgba(1, 1, 1, 0.1)
                 }
             }
         }
