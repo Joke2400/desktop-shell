@@ -23,7 +23,7 @@ ColumnLayout {
         {
             text: "",
             tooltip: "Calculator",
-            leftAction: () => {Hyprland.dispatch("exec [float; center; size 700 400] gnome-calculator") }
+            leftAction: () => {Hyprland.dispatch("exec [float; center; size (monitor_w*0.3) (monitor_h*0.4) ] gnome-calculator") }
         },
         {
             text: "󰵝",
@@ -40,12 +40,12 @@ ColumnLayout {
         {
             text: "",
             tooltip: "System Monitor",
-            leftAction: () => {Hyprland.dispatch("exec [float; center; size 1000 700] kitty --override font_size=12 --title float_kitty btop"); }
+            leftAction: () => {Hyprland.dispatch("exec [float; center; size (monitor_w*0.5) (monitor_h*0.5) ] kitty --override font_size=12 --title float_kitty btop"); }
         },
         {
             text: "",
             tooltip: "Disks",
-            leftAction: () => {Hyprland.dispatch("exec [float; center; size 1000 700] gnome-disks"); }
+            leftAction: () => {Hyprland.dispatch("exec [float; center; size (monitor_w*0.5) (monitor_h*0.5) ] gnome-disks"); }
         }
     ]
 
