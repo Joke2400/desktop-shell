@@ -17,7 +17,7 @@ ButtonBase {
     clip: true
 
     border.width: Constant.borderLarge
-    border.color: root.isCurrentItem ? Color.accentLight : Color.baseDark
+    border.color: root.isCurrentItem ? Colors.accentLight : Colors.baseDark
 
     function action() {
         WallpaperService.setWallpaper(root.monitorOutStr, root.fileUrl);

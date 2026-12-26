@@ -26,8 +26,8 @@ ControlSlider {
         }
         tooltip: root.dimmed ? "Nightlight" : "Bluelight"
 
-        textCol: root.dimmed ? Color.colDarkOrange : Color.textNormal
-        textColHover: root.dimmed ? Color.colOrange : Color.textLight
+        textCol: root.dimmed ? Colors.colDarkOrange : Colors.textNormal
+        textColHover: root.dimmed ? Colors.colOrange : Colors.textLight
 
         leftAction: () => {
             if (root.dimmed) {

@@ -8,8 +8,8 @@ Text {
     required property int size
 
     property string fontFamily: Theme.fontFamily
-    property color col: Color.textNormal
-    property color colHover: Color.textLight
+    property color col: Colors.textNormal
+    property color colHover: Colors.textLight
     property bool hovered: false
     property bool bold: true
     property bool alignToBaseline: false

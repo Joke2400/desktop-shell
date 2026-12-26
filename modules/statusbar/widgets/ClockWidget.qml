@@ -27,8 +27,8 @@ Rectangle {
             Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
 
             text: root.time
-            col: Color.textNormal
-            colHover: Color.textNormal
+            col: Colors.textNormal
+            colHover: Colors.textNormal
             hovered: false
             size: Constant.textSizeSmall
         }
@@ -38,8 +38,8 @@ Rectangle {
             Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
 
             text: root.dateTime
-            col: Color.textNormal
-            colHover: Color.textNormal
+            col: Colors.textNormal
+            colHover: Colors.textNormal
             hovered: false
             size: Constant.textSizeTiny
             bold: false

@@ -50,8 +50,8 @@ Singleton {
     property color colInfo: colBlue
 
     // Glass tints
-    property color tintDark: Qt.hsla(Color.baseDark.hslHue, Color.baseDark.hslSaturation, Color.baseDark.hslLightness, 0.06)
-    property color tintNormal: Qt.hsla(Color.surfaceNormal.hslHue, Color.surfaceNormal.hslSaturation, Color.surfaceNormal.hslLightness, 0.06)
-    property color tintLight: Qt.hsla(Color.overlayLight.hslHue, Color.overlayLight.hslSaturation, Color.overlayLight.hslLightness, 0.06)
-    property color tintAccent: Qt.hsla(Color.accentNormal.hslHue, Color.accentNormal.hslSaturation, Color.accentNormal.hslLightness, 0.35)
+    property color tintDark: Qt.alpha(Colors.baseDark, 0.06)
+    property color tintNormal: Qt.alpha(Colors.surfaceNormal, 0.06)
+    property color tintLight: Qt.alpha(Colors.overlayLight, 0.06)
+    property color tintAccent: Qt.alpha(Colors.accentNormal, 0.35)
 }

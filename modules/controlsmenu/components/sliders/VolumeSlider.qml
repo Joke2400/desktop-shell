@@ -27,8 +27,8 @@ ControlSlider {
         }
         tooltip: root.muted ? "Volume: muted" : "Volume: " + root.volume + "%"
 
-        textCol: root.muted ? Color.colMaroon : Color.textNormal
-        textColHover: root.muted ? Color.colRed : Color.textLight
+        textCol: root.muted ? Colors.colMaroon : Colors.textNormal
+        textColHover: root.muted ? Colors.colRed : Colors.textLight
 
         leftAction: () => {
             AudioService.toggleMute()

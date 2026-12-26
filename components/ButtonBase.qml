@@ -14,8 +14,8 @@ Rectangle {
     property int padding: Constant.paddingSmall
     property int minBtnSize: Constant.buttonSize
 
-    property color textCol: Color.textNormal
-    property color textColHover: Color.textLight
+    property color textCol: Colors.textNormal
+    property color textColHover: Colors.textLight
     property color bgCol: "transparent"
     property color brCol: "transparent"
     property color bgColHover: bgCol

@@ -22,10 +22,10 @@ ButtonBase {
    property int iconSize: Constant.textSizeLarge
    property int subTextSize: Constant.textSizeTiny
 
-   property color iconCol: Color.textNormal
-   property color subTextCol: Color.subTextLight
-   property color iconColHover: Color.textLight
-   property color subTextColHover: Color.subTextLight
+   property color iconCol: Colors.textNormal
+   property color subTextCol: Colors.subTextLight
+   property color iconColHover: Colors.textLight
+   property color subTextColHover: Colors.subTextLight
    property int buttonRounding: Constant.roundingLarge
 
    textSize: Constant.textSizeSmall
@@ -43,12 +43,12 @@ ButtonBase {
        radius: root.buttonRounding
        color: {
            if (root.toggled) {
-               return Qt.alpha(Color.accentDark, 0.5)
+               return Qt.alpha(Colors.accentDark, 0.5)
            }
            if (root.highlighted) {
-               return Qt.alpha(Color.surfaceNormal, 0.5)
+               return Qt.alpha(Colors.surfaceNormal, 0.5)
            }
-           return Qt.alpha(Color.surfaceDark, 0.5)
+           return Qt.alpha(Colors.surfaceDark, 0.5)
        }
        z: -2
    }
@@ -56,7 +56,7 @@ ButtonBase {
    GlassSurface {
        anchors.fill: parent
        radius: root.buttonRounding
-       tint: root.hovered ? Color.tintLight : Color.tintDark
+       tint: root.hovered ? Colors.tintLight : Colors.tintDark
        z: -1
        edgeLight: 0
    }

@@ -12,7 +12,7 @@ Rectangle {
     property int textSize: Constant.textSizeMedium
     property int padding: Constant.paddingSmall
 
-    property color textCol: Color.subTextLight
+    property color textCol: Colors.subTextLight
     property color bgCol: "transparent"
     property color brCol: "transparent"
 

@@ -43,7 +43,7 @@ PanelWindow {
         GlassSurface {
             anchors.fill: parent
             radius: Constant.roundingMedium
-            tint: Color.tintNormal
+            tint: Colors.tintNormal
         }
 
         ClockWidget {

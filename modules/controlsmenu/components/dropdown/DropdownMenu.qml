@@ -19,14 +19,14 @@ Rectangle {
     Rectangle {
         anchors.fill: parent
         radius: Constant.roundingLarge
-        color: Qt.alpha(Color.baseLight, 0.5)
+        color: Qt.alpha(Colors.baseLight, 0.5)
         z: -2
     }
 
     GlassSurface {
         anchors.fill: parent
         radius: Constant.roundingLarge
-        tint: Color.tintNormal
+        tint: Colors.tintNormal
         z: -1
     }
 

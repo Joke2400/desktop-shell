@@ -16,17 +16,17 @@ Rectangle {
     property real ratioMin: 0
     property real ratioMax: 1
 
-    property color trackCol: Color.surfaceDark
+    property color trackCol: Colors.surfaceDark
     property color handleCol: {
-        if (dragHandler.active) return Color.colOrange
+        if (dragHandler.active) return Colors.colOrange
         if (hoverHandler.hovered) {
-            return Color.accentLight
+            return Colors.accentLight
         } else {
-            return Color.accentNormal
+            return Colors.accentNormal
         }
     }
-    property color fillCol: Color.surfaceLight
-    property color textCol: Color.textNormal
+    property color fillCol: Colors.surfaceLight
+    property color textCol: Colors.textNormal
 
     property real liveRatio: ratio
     readonly property real ratioVisual: (liveRatio - ratioMin) / (root.ratioMax - ratioMin)
@@ -39,7 +39,7 @@ Rectangle {
         }
     }
 
-    color: Color.baseLight
+    color: Colors.baseLight
     radius: Constant.roundingLarge
 
     implicitWidth: parent.width
@@ -139,7 +139,7 @@ Rectangle {
                 GlassSurface {
                     anchors.fill: parent
                     radius: track.radius
-                    tint: Color.tintDark
+                    tint: Colors.tintDark
                     z: -1
                     edgeLight: 0
                 }
@@ -164,7 +164,7 @@ Rectangle {
                 GlassSurface {
                     anchors.fill: parent
                     radius: fill.radius
-                    tint: Color.tintLight
+                    tint: Colors.tintLight
                     z: -1
                     edgeLight: 0
                 }

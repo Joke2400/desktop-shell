@@ -62,7 +62,7 @@ PanelWindow {
         height: parent.height
 
         radius: Constant.roundingMedium
-        tint: Color.tintNormal
+        tint: Colors.tintNormal
 
         Behavior on width { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
         Behavior on height { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }

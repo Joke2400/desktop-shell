@@ -91,7 +91,7 @@ PanelWindow {
         GlassSurface {
             anchors.fill: parent
             radius: Constant.roundingLarge * 5
-            tint: Color.tintDark
+            tint: Colors.tintDark
         }
 
         RowLayout {

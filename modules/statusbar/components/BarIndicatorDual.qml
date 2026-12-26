@@ -16,7 +16,7 @@ Rectangle {
     property int padding: Constant.paddingSmall
     property int spacing: Constant.spacingSmall
 
-    property color textCol: Color.subTextLight
+    property color textCol: Colors.subTextLight
     property color bgCol: "transparent"
     property color brCol: "transparent"
 

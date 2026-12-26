@@ -32,14 +32,14 @@ Rectangle {
             Rectangle {
                 anchors.fill: parent
                 radius: Constant.roundingLarge
-                color: Qt.hsla(Color.accentNormal.hslHue, Color.accentNormal.hslSaturation, Color.accentNormal.hslLightness, 0.66)
+                color: Qt.hsla(Colors.accentNormal.hslHue, Colors.accentNormal.hslSaturation, Colors.accentNormal.hslLightness, 0.66)
                 z: -2
             }
 
             GlassSurface {
                 anchors.fill: parent
                 radius: Constant.roundingLarge
-                tint: Color.tintDark
+                tint: Colors.tintDark
                 edgeLight: 0
                 z: -1
             }

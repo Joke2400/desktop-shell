@@ -32,8 +32,8 @@ PanelWindow {
     Rectangle {
         id: switcherContainer
 
-        color: Qt.hsla(Color.baseNormal.hslHue, Color.baseNormal.hslSaturation, Color.baseNormal.hslLightness, 0.5)
-        border.color: Color.surfaceNormal
+        color: Qt.hsla(Colors.baseNormal.hslHue, Colors.baseNormal.hslSaturation, Colors.baseNormal.hslLightness, 0.5)
+        border.color: Colors.surfaceNormal
         border.width: Constant.borderSmall
         anchors.fill: parent
         focus: true

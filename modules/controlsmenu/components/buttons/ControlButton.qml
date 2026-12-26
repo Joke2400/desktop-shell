@@ -29,7 +29,7 @@ Button {
         visible: root.displayBgGlass
         anchors.fill: parent
         radius: Constant.roundingLarge * 2
-        color: Qt.alpha(Color.surfaceDark, 0.5)
+        color: Qt.alpha(Colors.surfaceDark, 0.5)
         z: -2
     }
 
@@ -37,7 +37,7 @@ Button {
         visible: root.displayBgGlass
         anchors.fill: parent
         radius: Constant.roundingLarge * 2
-        tint: root.hovered ? Color.tintLight : Color.tintNormal
+        tint: root.hovered ? Colors.tintLight : Colors.tintNormal
         z: -1
         edgeLight: 0
     }

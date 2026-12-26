@@ -13,8 +13,8 @@ Rectangle {
     implicitHeight: content.implicitHeight + Constant.marginMedium * 2
     Layout.fillWidth: true
 
-    color: Qt.hsla(Color.surfaceNormal.hslHue, Color.surfaceNormal.hslSaturation, Color.surfaceNormal.hslLightness, 0.7)
-    border.color: Color.surfaceNormal
+    color: Qt.hsla(Colors.surfaceNormal.hslHue, Colors.surfaceNormal.hslSaturation, Colors.surfaceNormal.hslLightness, 0.7)
+    border.color: Colors.surfaceNormal
     radius: Constant.roundingMedium
 
     GradientHighlight {}

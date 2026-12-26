@@ -35,6 +35,6 @@ Button {
     GlassSurface {
         anchors.fill: parent
         radius: Constant.roundingLarge * 2
-        tint: root.hovered? Color.tintLight : Color.tintNormal
+        tint: root.hovered? Colors.tintLight : Colors.tintNormal
     }
 }

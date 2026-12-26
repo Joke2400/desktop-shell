@@ -7,8 +7,8 @@ BarButton {
     property bool isMuted: NotificationService.isMuted
     property bool isInhibited: NotificationService.isInhibited
     property int notificationCount: NotificationService.notificationCount
-    textCol: isMuted || isInhibited ? Color.colMaroon : Color.textNormal
-    textColHover: isMuted || isInhibited ? Color.colRed : Color.textLight
+    textCol: isMuted || isInhibited ? Colors.colMaroon : Colors.textNormal
+    textColHover: isMuted || isInhibited ? Colors.colRed : Colors.textLight
     text: {
         if (isMuted || isInhibited) {
             if (notificationCount > 0) {
